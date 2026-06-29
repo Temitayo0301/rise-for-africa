@@ -20,6 +20,9 @@ import {
   Sparkles,
   CheckCircle2,
 } from "lucide-react";
+import logoAsset from "@/assets/yrn-logo.png.asset.json";
+
+const EMAIL = "youthrisenetwork2@gmail.com";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -109,11 +112,8 @@ function YRNHome() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <a href="#top" className="flex items-baseline gap-2">
-            <span className="font-display text-2xl font-extrabold tracking-tight text-[var(--rise)]">YRN</span>
-            <span className="hidden text-xs font-semibold uppercase tracking-widest text-[var(--ground)] sm:inline">
-              Youth Rise Network
-            </span>
+          <a href="#top" className="flex items-center" aria-label="Youth Rise Network — Home">
+            <img src={logoAsset.url} alt="Youth Rise Network" className="h-10 w-auto md:h-12" />
           </a>
           <nav className="hidden items-center gap-8 md:flex">
             {NAV_LINKS.map((l) => (
@@ -415,7 +415,7 @@ function YRNHome() {
                   const input = (e.currentTarget.elements.namedItem("email") as HTMLInputElement | null);
                   const email = input?.value ?? "";
                   if (email) {
-                    window.location.href = `mailto:temitayoakinfe03@gmail.com?subject=Join%20YRN%20Community&body=Subscribe%20me:%20${encodeURIComponent(email)}`;
+                    window.location.href = `mailto:${EMAIL}?subject=Join%20YRN%20Community&body=Subscribe%20me:%20${encodeURIComponent(email)}`;
                   }
                 }}
               >
@@ -460,11 +460,11 @@ function YRNHome() {
                 Have a question, an idea, or a proposal? Send us a message — we read everything.
               </p>
               <a
-                href="mailto:temitayoakinfe03@gmail.com"
+                href={`mailto:${EMAIL}`}
                 className="mt-8 inline-flex items-center gap-3 text-[var(--hope)] hover:text-[var(--rise)]"
               >
                 <Mail size={20} />
-                <span className="font-semibold">temitayoakinfe03@gmail.com</span>
+                <span className="font-semibold">{EMAIL}</span>
               </a>
               <div className="mt-10">
                 <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-[var(--hope)]">Follow</p>
@@ -494,12 +494,7 @@ function YRNHome() {
       <footer className="border-t-4 border-[var(--rise)] bg-[var(--ink)] text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-3 lg:px-8">
           <div>
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-2xl font-extrabold text-[var(--rise)]">YRN</span>
-              <span className="text-xs font-semibold uppercase tracking-widest text-white/70">
-                Youth Rise Network
-              </span>
-            </div>
+            <img src={logoAsset.url} alt="Youth Rise Network" className="h-12 w-auto brightness-0 invert-0" style={{ filter: "brightness(0) saturate(100%) invert(67%) sepia(72%) saturate(1654%) hue-rotate(360deg) brightness(101%) contrast(101%)" }} />
             <p className="mt-4 max-w-xs text-sm text-white/70">
               Rising together for accountable governance, justice, and youth engagement.
             </p>
@@ -617,7 +612,7 @@ function ContactForm() {
     const email = String(data.get("email") ?? "");
     const message = String(data.get("message") ?? "");
     const body = `From: ${name} <${email}>%0D%0A%0D%0A${encodeURIComponent(message)}`;
-    window.location.href = `mailto:temitayoakinfe03@gmail.com?subject=${encodeURIComponent(
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(
       `YRN site message from ${name}`,
     )}&body=${body}`;
     setSent(true);
