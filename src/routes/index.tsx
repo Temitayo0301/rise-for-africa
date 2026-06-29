@@ -39,20 +39,19 @@ export const Route = createFileRoute("/")({
 });
 
 const SOCIALS = [
-  { name: "Facebook", href: "https://facebook.com/YouthRiseNetwork", Icon: Facebook },
-  { name: "Instagram", href: "https://instagram.com/YouthRiseNetwork", Icon: Instagram },
-  { name: "X (Twitter)", href: "https://x.com/YouthRiseNetwork", Icon: Twitter },
+  { name: "Facebook", href: "https://www.facebook.com/share/1DuKMo7SFR/", Icon: Facebook },
+  { name: "Instagram", href: "https://www.instagram.com/youthrisenetwork", Icon: Instagram },
+  { name: "X (Twitter)", href: "https://x.com/youthrisenetwrk", Icon: Twitter },
   {
     name: "TikTok",
-    href: "https://tiktok.com/@YouthRiseNetwork",
+    href: "https://www.tiktok.com/@youthrisenetwork",
     Icon: (props: { className?: string }) => (
       <svg viewBox="0 0 24 24" fill="currentColor" className={props.className} aria-hidden>
         <path d="M16.5 2h-2.9v13.6a3.1 3.1 0 1 1-3.1-3.1c.32 0 .63.05.92.14V9.6a6.1 6.1 0 1 0 5.18 6.04V8.46a7.5 7.5 0 0 0 4.4 1.42V6.96a4.5 4.5 0 0 1-4.5-4.5V2Z" />
       </svg>
     ),
   },
-  { name: "LinkedIn", href: "https://linkedin.com/company/YouthRiseNetwork", Icon: Linkedin },
-  { name: "YouTube", href: "https://youtube.com/@YouthRiseNetwork", Icon: Youtube },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/youth-rise-network/", Icon: Linkedin },
 ];
 
 const VALUES = [
@@ -390,7 +389,7 @@ function YRNHome() {
           </div>
 
           <div className="mt-14 grid gap-6 md:grid-cols-3 md:gap-8">
-            <ActionCard title="Follow Us" desc="Six platforms. One voice. @YouthRiseNetwork everywhere.">
+            <ActionCard title="Follow Us" desc="Five platforms. One voice. @YouthRiseNetwork everywhere.">
               <div className="flex flex-wrap gap-3">
                 {SOCIALS.map((s) => (
                   <a
