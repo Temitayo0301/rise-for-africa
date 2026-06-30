@@ -88,7 +88,7 @@ const PILLARS = [
   {
     n: "01",
     title: "Youth Participation & Civic Engagement",
-    body: "Equipping young people with civic tools, democratic knowledge, and community — so that participation is not just possible, but practised.",
+    body: "Equipping young people with civic tools, democratic knowledge, and community, so that participation is not just possible, but practised.",
     Icon: Users,
   },
   {
@@ -294,7 +294,7 @@ function YRNHome() {
               },
               {
                 tag: "Vision",
-                body: "A continent where every young person actively participates in shaping governance, holds power accountable, and enjoys full protection of human rights and access to justice — building an equitable and thriving Africa.",
+                body: "A continent where every young person actively participates in shaping governance, holds power accountable, and enjoys full protection of human rights and access to justice,\u00a0 building an equitable and thriving Africa.",
               },
             ].map((c) => (
               <div
@@ -379,14 +379,14 @@ function YRNHome() {
               badgeStyle="bg-[var(--ground)] text-white"
               title="The Founding Fireside Chat"
               meta="29 May 2026 · Virtual"
-              desc="Is the Nigerian Political Space Actually Built for Young People? YRN's debut public civic dialogue — attended by over 20 young Nigerians."
+              desc="Is the Nigerian Political Space Actually Built for Young People? YRN's debut public civic dialogue, attended by over 50 young Nigerians."
             />
             <EventCard
               badge="Flagship Event"
               badgeStyle="bg-[var(--rise)] text-white"
               title="Youth Power Shift Symposium"
               meta="25 June 2026 · University of Abuja, FCT"
-              desc="Redefining Civic Engagement and Democratic Action in Nigeria — a practical civic facilitation programme for students, corps members, and youth leaders."
+              desc="Redefining Civic Engagement and Democratic Action in Nigeria,\u00a0 a practical civic facilitation programme for students and youth leaders."
               partners={["Hope Behind Bars Africa", "Royal Norwegian Embassy in Nigeria"]}
             />
           </div>
