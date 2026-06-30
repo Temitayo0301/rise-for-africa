@@ -394,6 +394,39 @@ function YRNHome() {
         </div>
       </section>
 
+      {/* GALLERY */}
+      <section id="gallery" className="bg-[var(--ink)] py-24 text-white lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <SectionLabel light>In the Room</SectionLabel>
+          <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <h2 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.05] md:text-5xl">
+              Youth Power Shift Symposium.
+            </h2>
+            <p className="max-w-md text-base text-white/75">
+              Moments from the Symposium at the University of Abuja — civic dialogue, in real rooms, with real young people.
+            </p>
+          </div>
+          <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {GALLERY.map((img, i) => (
+              <div
+                key={img.src}
+                className={`group relative overflow-hidden rounded-xl bg-white/5 ${
+                  i === 0 || i === 5 ? "col-span-2 row-span-2 aspect-square" : "aspect-square"
+                }`}
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* GET INVOLVED */}
       <section id="involved" className="relative overflow-hidden bg-[var(--rise)] py-24 text-white lg:py-32">
         <div className="absolute -top-20 -right-20 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
