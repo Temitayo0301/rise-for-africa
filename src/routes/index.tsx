@@ -21,6 +21,25 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import logoAsset from "@/assets/yrn-logo.png.asset.json";
+import g1 from "@/assets/IMG_8437.jpg.asset.json";
+import g2 from "@/assets/IMG_8486.jpg.asset.json";
+import g3 from "@/assets/IMG_8445.jpg.asset.json";
+import g4 from "@/assets/IMG_8452.jpg.asset.json";
+import g5 from "@/assets/IMG_8482.jpg.asset.json";
+import g6 from "@/assets/IMG_8439.jpg.asset.json";
+import g7 from "@/assets/IMG_8464.jpg.asset.json";
+import g8 from "@/assets/IMG_8436.jpg.asset.json";
+
+const GALLERY = [
+  { src: g1.url, alt: "YRN team at the Youth Power Shift Symposium" },
+  { src: g2.url, alt: "Speaker addressing the symposium" },
+  { src: g3.url, alt: "Facilitator engaging participants" },
+  { src: g4.url, alt: "Symposium audience at University of Abuja" },
+  { src: g5.url, alt: "Participants raising hands during civic dialogue" },
+  { src: g6.url, alt: "YRN team with partners" },
+  { src: g7.url, alt: "Participants taking notes" },
+  { src: g8.url, alt: "Attendee at the symposium backdrop" },
+];
 
 const EMAIL = "youthrisenetwork2@gmail.com";
 
