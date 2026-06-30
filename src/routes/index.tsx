@@ -9,6 +9,7 @@ import {
   Instagram,
   Twitter,
   Linkedin,
+  Youtube,
   
   Mail,
   Shield,
@@ -71,6 +72,7 @@ const SOCIALS = [
     ),
   },
   { name: "LinkedIn", href: "https://www.linkedin.com/company/youth-rise-network/", Icon: Linkedin },
+  { name: "YouTube", href: "https://www.youtube.com/@YouthRiseNetwork", Icon: Youtube },
 ];
 
 const VALUES = [
