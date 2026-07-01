@@ -379,9 +379,11 @@ function YRNHome() {
             Three pillars. One generation.
           </h2>
           <div className="mt-14 grid gap-6 md:grid-cols-3 md:gap-8">
-            {PILLARS.map((p) => (
+            {PILLARS.map((p, i) => (
               <div
                 key={p.n}
+                data-reveal
+                data-reveal-delay={i + 1}
                 className="group relative flex flex-col rounded-2xl border border-[var(--ground)]/10 bg-white p-8 transition-all hover:-translate-y-1 hover:border-[var(--rise)] hover:shadow-xl"
               >
                 <div className="mb-6 flex items-center justify-between">
