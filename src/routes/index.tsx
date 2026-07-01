@@ -274,16 +274,28 @@ function YRNHome() {
                 <p>
                   Youth Rise Network (YRN) is a youth-led civic organisation founded in Nigeria and built for Africa.
                   We exist at the intersection of democratic participation, government accountability, and human rights
-                  advocacy.
+                  advocacy, and we are here because this moment demands it.
                 </p>
                 <p>
-                  We are not a protest. We are a project — a long-term, generational commitment to building the civic
-                  culture that Africa needs and that young people deserve.
+                  We are the generation that has watched governance fail in plain sight. We have felt the weight of
+                  rights unprotected, votes uncounted, and voices deliberately silenced. We have decided, with
+                  intention, that enough is enough.
+                </p>
+                <p>
+                  We are not a protest. We are a project. We are building a generation that shows up at the polls, in
+                  the streets, in the courtrooms, and online. A generation that does not wait to be handed a better
+                  Africa. A generation that rises, acts, and changes things.
+                </p>
+                <p>
+                  We started in Nigeria because that is where the urgency is real and where the work begins. But our
+                  vision does not stop at any border. The challenges of governance, accountability, and human rights
+                  are pan-African, and so is our movement.
                 </p>
                 <p className="font-semibold text-[var(--ground)]">
-                  We believe young people are not the leaders of tomorrow. We are the leaders of today.
+                  This is who we are. This is why we exist.
                 </p>
               </div>
+
             </div>
             <div className="relative flex items-center">
               <div className="relative w-full">
