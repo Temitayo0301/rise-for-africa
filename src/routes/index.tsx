@@ -353,9 +353,11 @@ function YRNHome() {
                 tag: "Vision",
                 body: "A continent where every young person actively participates in shaping governance, holds power accountable, and enjoys full protection of human rights and access to justice,\u00a0 building an equitable and thriving Africa.",
               },
-            ].map((c) => (
+            ].map((c, i) => (
               <div
                 key={c.tag}
+                data-reveal
+                data-reveal-delay={i + 1}
                 className="group relative overflow-hidden rounded-2xl bg-[var(--ground-soft)] p-8 transition-transform hover:-translate-y-1 md:p-10"
               >
                 <div className="absolute top-0 left-0 h-1.5 w-full bg-[var(--rise)]" />
