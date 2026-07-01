@@ -237,8 +237,8 @@ function YRNHome() {
         className="relative flex min-h-screen items-center overflow-hidden bg-[var(--ground)] text-white"
       >
         <div className="absolute inset-0 network-pattern opacity-70" />
-        <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-[var(--rise)] opacity-20 blur-3xl" />
-        <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-[var(--hope)] opacity-15 blur-3xl" />
+        <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-[var(--rise)] opacity-20 blur-3xl slow-float" />
+        <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-[var(--hope)] opacity-15 blur-3xl slow-float" style={{ animationDelay: "2s" }} />
 
         <div className="relative mx-auto w-full max-w-7xl px-5 pt-32 pb-24 lg:px-8">
           <div className="max-w-4xl">
