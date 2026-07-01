@@ -682,7 +682,7 @@ function EventCard({
   partners?: string[];
 }) {
   return (
-    <div className="group relative flex flex-col rounded-2xl border border-[var(--ground)]/10 bg-white p-8 transition-all hover:-translate-y-1 hover:border-[var(--rise)] hover:shadow-xl md:p-10">
+    <div data-reveal className="group relative flex flex-col rounded-2xl border border-[var(--ground)]/10 bg-white p-8 transition-all hover:-translate-y-1 hover:border-[var(--rise)] hover:shadow-xl md:p-10">
       <span className={`inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest ${badgeStyle}`}>
         {badge}
       </span>
