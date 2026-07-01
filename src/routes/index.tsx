@@ -475,6 +475,8 @@ function YRNHome() {
             {GALLERY.map((img, i) => (
               <div
                 key={img.src}
+                data-reveal
+                data-reveal-delay={(i % 4) + 1}
                 className={`group relative overflow-hidden rounded-xl bg-white/5 ${
                   i === 0 || i === 5 ? "col-span-2 row-span-2 aspect-square" : "aspect-square"
                 }`}
