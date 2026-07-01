@@ -408,9 +408,11 @@ function YRNHome() {
             Six commitments we live by.
           </h2>
           <div className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-            {VALUES.map((v) => (
+            {VALUES.map((v, i) => (
               <div
                 key={v.name}
+                data-reveal
+                data-reveal-delay={(i % 3) + 1}
                 className="group relative bg-[var(--ink)] p-8 transition-colors hover:bg-white/5"
               >
                 <div className="absolute left-0 top-6 bottom-6 w-1 bg-[var(--rise)]" />
