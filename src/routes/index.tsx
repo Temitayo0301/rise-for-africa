@@ -76,12 +76,36 @@ const SOCIALS = [
 ];
 
 const VALUES = [
-  { name: "Courage", desc: "We speak truth to power, even when it is uncomfortable.", Icon: Flame },
-  { name: "Solidarity", desc: "We rise together, not alone.", Icon: HandHeart },
-  { name: "Accountability", desc: "We hold others and ourselves to the same standard.", Icon: CheckCircle2 },
-  { name: "Hope", desc: "We build, we do not just burn.", Icon: Sparkles },
-  { name: "Justice & Equity", desc: "Rights mean nothing without fairness in how they are applied.", Icon: Scale },
-  { name: "Integrity", desc: "We practice what we preach.", Icon: Award },
+  {
+    name: "Courage",
+    desc: "We speak truth to power, even when it is uncomfortable. We do not soften our positions to protect the comfortable or avoid conflict with those who benefit from the status quo. Civic change has never come without courage, and we will not pretend otherwise.",
+    Icon: Flame,
+  },
+  {
+    name: "Solidarity",
+    desc: "We rise together, not alone. Our strength is collective. We do not compete with fellow advocates; we amplify them. Every young person who joins this movement makes it stronger, and we are committed to making space for every voice that belongs here.",
+    Icon: HandHeart,
+  },
+  {
+    name: "Accountability",
+    desc: "We hold governments, institutions, and public officials to account. But we also hold ourselves to the same standard. YRN does not preach what it does not practice. Our credibility begins with our own consistency.",
+    Icon: CheckCircle2,
+  },
+  {
+    name: "Hope",
+    desc: "We are builders, not just critics. Our critique always carries a constructive direction. We believe Nigeria, and Africa, will be better, not as a wish, but as a conviction we work toward every single day.",
+    Icon: Sparkles,
+  },
+  {
+    name: "Justice & Equity",
+    desc: "Rights mean nothing without fairness in how they are applied. We advocate not just for legal protections, but for the equitable systems that make those protections real, for every young person, regardless of where they come from or who they are.",
+    Icon: Scale,
+  },
+  {
+    name: "Integrity",
+    desc: "We hold others accountable only because we hold ourselves to the same standard first. There is no shortcut here. YRN's credibility rests entirely on the consistency between what we say and what we do.",
+    Icon: Award,
+  },
 ];
 
 const PILLARS = [
