@@ -147,6 +147,27 @@ function YRNHome() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div className="font-body text-[var(--ink)]">
       {/* NAV */}
@@ -216,26 +237,26 @@ function YRNHome() {
         className="relative flex min-h-screen items-center overflow-hidden bg-[var(--ground)] text-white"
       >
         <div className="absolute inset-0 network-pattern opacity-70" />
-        <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-[var(--rise)] opacity-20 blur-3xl" />
-        <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-[var(--hope)] opacity-15 blur-3xl" />
+        <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-[var(--rise)] opacity-20 blur-3xl slow-float" />
+        <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-[var(--hope)] opacity-15 blur-3xl slow-float" style={{ animationDelay: "2s" }} />
 
         <div className="relative mx-auto w-full max-w-7xl px-5 pt-32 pb-24 lg:px-8">
           <div className="max-w-4xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest backdrop-blur">
+            <div className="rise-in-1 mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-[var(--rise)] animate-pulse" />
               Founded in Nigeria · Built for Africa
             </div>
-            <h1 className="font-display text-[40px] font-extrabold leading-[1.02] tracking-tight md:text-[64px] lg:text-[88px]">
+            <h1 className="rise-in-2 font-display text-[40px] font-extrabold leading-[1.02] tracking-tight md:text-[64px] lg:text-[88px]">
               We Are Not <br className="hidden sm:block" />
               <span className="text-[var(--hope)]">Waiting.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-[20px] font-medium leading-snug text-[var(--hope)] md:text-[22px]">
+            <p className="rise-in-3 mt-6 max-w-2xl text-[20px] font-medium leading-snug text-[var(--hope)] md:text-[22px]">
               Youth Rise Network is building the civic generation Africa needs.
             </p>
-            <p className="mt-4 max-w-2xl text-base text-white/85 md:text-lg">
+            <p className="rise-in-3 mt-4 max-w-2xl text-base text-white/85 md:text-lg">
               Rising together for accountable governance, justice, and youth engagement.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="rise-in-4 mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href="#involved"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--rise)] px-7 py-4 text-base font-semibold text-white shadow-[0_10px_30px_-10px_rgba(255,107,53,0.6)] transition-all hover:-translate-y-0.5 hover:shadow-[0_15px_40px_-10px_rgba(255,107,53,0.8)]"
@@ -332,9 +353,11 @@ function YRNHome() {
                 tag: "Vision",
                 body: "A continent where every young person actively participates in shaping governance, holds power accountable, and enjoys full protection of human rights and access to justice,\u00a0 building an equitable and thriving Africa.",
               },
-            ].map((c) => (
+            ].map((c, i) => (
               <div
                 key={c.tag}
+                data-reveal
+                data-reveal-delay={i + 1}
                 className="group relative overflow-hidden rounded-2xl bg-[var(--ground-soft)] p-8 transition-transform hover:-translate-y-1 md:p-10"
               >
                 <div className="absolute top-0 left-0 h-1.5 w-full bg-[var(--rise)]" />
@@ -356,9 +379,11 @@ function YRNHome() {
             Three pillars. One generation.
           </h2>
           <div className="mt-14 grid gap-6 md:grid-cols-3 md:gap-8">
-            {PILLARS.map((p) => (
+            {PILLARS.map((p, i) => (
               <div
                 key={p.n}
+                data-reveal
+                data-reveal-delay={i + 1}
                 className="group relative flex flex-col rounded-2xl border border-[var(--ground)]/10 bg-white p-8 transition-all hover:-translate-y-1 hover:border-[var(--rise)] hover:shadow-xl"
               >
                 <div className="mb-6 flex items-center justify-between">
@@ -383,9 +408,11 @@ function YRNHome() {
             Six commitments we live by.
           </h2>
           <div className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-            {VALUES.map((v) => (
+            {VALUES.map((v, i) => (
               <div
                 key={v.name}
+                data-reveal
+                data-reveal-delay={(i % 3) + 1}
                 className="group relative bg-[var(--ink)] p-8 transition-colors hover:bg-white/5"
               >
                 <div className="absolute left-0 top-6 bottom-6 w-1 bg-[var(--rise)]" />
@@ -448,6 +475,8 @@ function YRNHome() {
             {GALLERY.map((img, i) => (
               <div
                 key={img.src}
+                data-reveal
+                data-reveal-delay={(i % 4) + 1}
                 className={`group relative overflow-hidden rounded-xl bg-white/5 ${
                   i === 0 || i === 5 ? "col-span-2 row-span-2 aspect-square" : "aspect-square"
                 }`}
@@ -653,7 +682,7 @@ function EventCard({
   partners?: string[];
 }) {
   return (
-    <div className="group relative flex flex-col rounded-2xl border border-[var(--ground)]/10 bg-white p-8 transition-all hover:-translate-y-1 hover:border-[var(--rise)] hover:shadow-xl md:p-10">
+    <div data-reveal className="group relative flex flex-col rounded-2xl border border-[var(--ground)]/10 bg-white p-8 transition-all hover:-translate-y-1 hover:border-[var(--rise)] hover:shadow-xl md:p-10">
       <span className={`inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest ${badgeStyle}`}>
         {badge}
       </span>
@@ -682,7 +711,7 @@ function ActionCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col rounded-2xl bg-white/10 p-7 backdrop-blur-sm">
+    <div data-reveal className="flex flex-col rounded-2xl bg-white/10 p-7 backdrop-blur-sm">
       <h3 className="font-display text-xl font-extrabold text-white">{title}</h3>
       <p className="mt-2 text-sm text-white/85">{desc}</p>
       <div className="mt-6">{children}</div>
