@@ -711,7 +711,7 @@ function ActionCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col rounded-2xl bg-white/10 p-7 backdrop-blur-sm">
+    <div data-reveal className="flex flex-col rounded-2xl bg-white/10 p-7 backdrop-blur-sm">
       <h3 className="font-display text-xl font-extrabold text-white">{title}</h3>
       <p className="mt-2 text-sm text-white/85">{desc}</p>
       <div className="mt-6">{children}</div>
