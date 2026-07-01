@@ -242,21 +242,21 @@ function YRNHome() {
 
         <div className="relative mx-auto w-full max-w-7xl px-5 pt-32 pb-24 lg:px-8">
           <div className="max-w-4xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest backdrop-blur">
+            <div className="rise-in-1 mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-[var(--rise)] animate-pulse" />
               Founded in Nigeria · Built for Africa
             </div>
-            <h1 className="font-display text-[40px] font-extrabold leading-[1.02] tracking-tight md:text-[64px] lg:text-[88px]">
+            <h1 className="rise-in-2 font-display text-[40px] font-extrabold leading-[1.02] tracking-tight md:text-[64px] lg:text-[88px]">
               We Are Not <br className="hidden sm:block" />
               <span className="text-[var(--hope)]">Waiting.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-[20px] font-medium leading-snug text-[var(--hope)] md:text-[22px]">
+            <p className="rise-in-3 mt-6 max-w-2xl text-[20px] font-medium leading-snug text-[var(--hope)] md:text-[22px]">
               Youth Rise Network is building the civic generation Africa needs.
             </p>
-            <p className="mt-4 max-w-2xl text-base text-white/85 md:text-lg">
+            <p className="rise-in-3 mt-4 max-w-2xl text-base text-white/85 md:text-lg">
               Rising together for accountable governance, justice, and youth engagement.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="rise-in-4 mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href="#involved"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--rise)] px-7 py-4 text-base font-semibold text-white shadow-[0_10px_30px_-10px_rgba(255,107,53,0.6)] transition-all hover:-translate-y-0.5 hover:shadow-[0_15px_40px_-10px_rgba(255,107,53,0.8)]"
