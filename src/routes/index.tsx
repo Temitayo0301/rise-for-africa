@@ -247,14 +247,14 @@ function YRNHome() {
               Founded in Nigeria · Built for Africa
             </div>
             <h1 className="rise-in-2 font-display text-[40px] font-extrabold leading-[1.02] tracking-tight md:text-[64px] lg:text-[88px]">
-              We Are Not <br className="hidden sm:block" />
-              <span className="text-[var(--hope)]">Waiting.</span>
+              Building Africa's&nbsp;&nbsp; <br className="hidden sm:block" />
+              <span className="text-[var(--hope)]">Civic Generation.</span>
             </h1>
             <p className="rise-in-3 mt-6 max-w-2xl text-[20px] font-medium leading-snug text-[var(--hope)] md:text-[22px]">
-              Youth Rise Network is building the civic generation Africa needs.
+              Youth Rise Network is building a generation of informed citizens, courageous leaders, and active changemakers committed to democratic governance, civic participation, and social impact.
             </p>
             <p className="rise-in-3 mt-4 max-w-2xl text-base text-white/85 md:text-lg">
-              Rising together for accountable governance, justice, and youth engagement.
+              Rise. Act. Change.
             </p>
             <div className="rise-in-4 mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
@@ -323,8 +323,8 @@ function YRNHome() {
                 <div className="absolute -left-3 top-0 h-full w-1 bg-[var(--rise)]" />
                 <blockquote className="pl-8">
                   <p className="font-display text-4xl font-extrabold leading-[1.05] text-[var(--rise)] md:text-5xl lg:text-6xl">
-                    "Done waiting. <br />
-                    Building now."
+                    "Rise Together. <br />
+                    Lead Change."
                   </p>
                   <footer className="mt-6 text-xs font-semibold uppercase tracking-widest text-[var(--ground)]">
                     — The YRN Manifesto
@@ -508,7 +508,7 @@ function YRNHome() {
           </div>
 
           <div className="mt-14 grid gap-6 md:grid-cols-3 md:gap-8">
-            <ActionCard title="Follow Us" desc="Five platforms. One voice. @YouthRiseNetwork everywhere.">
+            <ActionCard title="Follow Us" desc="Six platforms. One voice. @YouthRiseNetwork everywhere.">
               <div className="flex flex-wrap gap-3">
                 {SOCIALS.map((s) => (
                   <a
