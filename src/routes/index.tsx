@@ -237,7 +237,13 @@ function YRNHome() {
         id="top"
         className="relative flex min-h-screen items-center overflow-hidden bg-[var(--ground)] text-white"
       >
-        <div className="absolute inset-0 network-pattern opacity-70" />
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${heroBg.url})` }}
+          aria-hidden
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-[var(--ground)]/90 via-[var(--ground)]/80 to-black/85" aria-hidden />
+        <div className="absolute inset-0 network-pattern opacity-30" />
         <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-[var(--rise)] opacity-20 blur-3xl slow-float" />
         <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-[var(--hope)] opacity-15 blur-3xl slow-float" style={{ animationDelay: "2s" }} />
 
