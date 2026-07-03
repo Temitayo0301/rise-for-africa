@@ -789,6 +789,67 @@ function YRNHome() {
         </div>
       </section>
 
+      {/* NEWSLETTER */}
+      <section className="bg-[var(--ink)] py-24 text-white lg:py-32">
+        <div className="mx-auto max-w-3xl px-5 text-center lg:px-8">
+          <div data-reveal className="flex items-center justify-center gap-3">
+            <span className="h-px w-10 bg-[var(--hope)]" />
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--hope)]">
+              Stay Connected
+            </span>
+            <span className="h-px w-10 bg-[var(--hope)]" />
+          </div>
+          <h2 data-reveal data-reveal-delay="1" className="mt-6 font-display text-4xl font-extrabold leading-[1.05] md:text-5xl">
+            Never Miss What Matters
+          </h2>
+          <p data-reveal data-reveal-delay="2" className="mx-auto mt-5 max-w-xl text-base text-[var(--muted-ink)] md:text-lg">
+            Join the YRN community. Get civic updates, event invitations, and accountability content — straight to your inbox.
+          </p>
+          <ul data-reveal data-reveal-delay="3" className="mx-auto mt-8 flex max-w-md flex-col gap-3 text-left text-sm text-white/85">
+            {[
+              "Monthly civic updates and accountability content",
+              "Early access to YRN events and programmes",
+              "Community stories and civic action opportunities",
+            ].map((v) => (
+              <li key={v} className="flex items-start gap-3">
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--rise)]" />
+                <span>{v}</span>
+              </li>
+            ))}
+          </ul>
+          <form
+            data-reveal
+            data-reveal-delay="4"
+            className="mx-auto mt-10 flex max-w-xl flex-col gap-3 sm:flex-row"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const input = e.currentTarget.elements.namedItem("email") as HTMLInputElement | null;
+              const email = input?.value ?? "";
+              if (email) {
+                window.location.href = `mailto:${EMAIL}?subject=Newsletter%20Signup&body=Subscribe%20me:%20${encodeURIComponent(email)}`;
+              }
+            }}
+          >
+            <input
+              name="email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              className="flex-1 rounded-full bg-white/10 px-5 py-3 text-sm text-white placeholder:text-white/50 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-[var(--rise)]"
+            />
+            <button
+              type="submit"
+              className="rounded-full bg-[var(--rise)] px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-105"
+            >
+              Subscribe
+            </button>
+          </form>
+          <p className="mt-4 text-xs text-white/50">
+            No spam. Just civic action. Unsubscribe anytime.
+          </p>
+        </div>
+      </section>
+
       {/* GET INVOLVED */}
       <section id="involved" className="relative overflow-hidden bg-[var(--rise)] py-24 text-white lg:py-32">
         <div className="absolute -top-20 -right-20 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
