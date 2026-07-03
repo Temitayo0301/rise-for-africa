@@ -442,34 +442,7 @@ function YRNHome() {
         </div>
       </section>
 
-      {/* CORE VALUES */}
-      <section className="bg-[var(--ink)] py-24 text-white lg:py-32">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <SectionLabel light>Our Values</SectionLabel>
-          <h2 className="mt-6 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] md:text-5xl">
-            Six commitments we live by.
-          </h2>
-          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-            {VALUES.map((v, i) => (
-              <div
-                key={v.name}
-                data-reveal
-                data-reveal-delay={(i % 3) + 1}
-                className="group relative bg-[var(--ink)] p-8 transition-colors hover:bg-white/5"
-              >
-                <div className="absolute left-0 top-6 bottom-6 w-1 bg-[var(--rise)]" />
-                <div className="pl-4">
-                  <div className="mb-3 flex items-center gap-3">
-                    <v.Icon size={22} className="text-[var(--rise)]" strokeWidth={2.2} />
-                    <h3 className="font-display text-xl font-extrabold text-white">{v.name}</h3>
-                  </div>
-                  <p className="text-sm leading-relaxed text-[var(--muted-ink)]">{v.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+
 
       {/* IMPACT NUMBERS */}
       <section className="bg-[var(--rise)] py-24 text-white lg:py-32">
