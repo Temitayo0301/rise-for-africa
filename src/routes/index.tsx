@@ -49,11 +49,11 @@ const EMAIL = "youthrisenetwork2@gmail.com";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Youth Rise Network — We Are Not Waiting" },
+      { title: "Youth Rise Network — Rise. Act. Change. | Youth-Led Civic Organisation" },
       {
         name: "description",
         content:
-          "Youth-led civic organisation building the civic generation Africa needs — accountable governance, justice, and youth engagement.",
+          "Youth Rise Network (YRN) is a youth-led civic organisation building the generation Africa needs — demanding accountable governance, defending human rights, and driving democratic participation across Nigeria and Africa.",
       },
     ],
   }),
