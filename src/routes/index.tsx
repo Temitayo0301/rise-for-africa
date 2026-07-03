@@ -177,9 +177,38 @@ function YRNHome() {
 
   return (
     <div className="font-body text-[var(--ink)]">
+      {/* PVC ALERT BANNER */}
+      {bannerOpen && (
+        <div className="fixed top-0 left-0 right-0 z-[60] bg-[var(--rise)] text-white">
+          <div className="mx-auto flex max-w-7xl items-center gap-3 px-5 py-2 text-xs md:text-sm lg:px-8">
+            <a
+              href="https://voters.inec.gov.ng"
+              target="_blank"
+              rel="noreferrer"
+              className="flex flex-1 items-center justify-center gap-2 text-center font-medium hover:underline"
+            >
+              <Clock size={14} className="shrink-0" />
+              <span>
+                <span className="font-bold">PVC Registration Deadline: August 30, 2026</span>
+                {" "}— Register now at voters.inec.gov.ng
+              </span>
+            </a>
+            <button
+              onClick={() => setBannerOpen(false)}
+              aria-label="Dismiss banner"
+              className="shrink-0 rounded-full p-1 hover:bg-white/20"
+            >
+              <X size={16} />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* NAV */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all ${
+        className={`fixed left-0 right-0 z-50 transition-all ${
+          bannerOpen ? "top-[36px] md:top-[40px]" : "top-0"
+        } ${
           scrolled ? "bg-white shadow-[0_2px_20px_rgba(0,0,0,0.06)]" : "bg-white/95 backdrop-blur"
         }`}
       >
