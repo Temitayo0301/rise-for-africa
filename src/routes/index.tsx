@@ -5,12 +5,13 @@ import {
   X,
   ArrowRight,
   ArrowDown,
+  ArrowUp,
+  Clock,
   Facebook,
   Instagram,
   Twitter,
   Linkedin,
   Youtube,
-  
   Mail,
   Shield,
   Scale,
@@ -48,11 +49,11 @@ const EMAIL = "youthrisenetwork2@gmail.com";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Youth Rise Network — We Are Not Waiting" },
+      { title: "Youth Rise Network — Rise. Act. Change. | Youth-Led Civic Organisation" },
       {
         name: "description",
         content:
-          "Youth-led civic organisation building the civic generation Africa needs — accountable governance, justice, and youth engagement.",
+          "Youth Rise Network (YRN) is a youth-led civic organisation building the generation Africa needs — demanding accountable governance, defending human rights, and driving democratic participation across Nigeria and Africa.",
       },
     ],
   }),
@@ -140,9 +141,14 @@ const NAV_LINKS = [
 function YRNHome() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [bannerOpen, setBannerOpen] = useState(true);
+  const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      setShowTop(window.scrollY > 600);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
@@ -171,9 +177,38 @@ function YRNHome() {
 
   return (
     <div className="font-body text-[var(--ink)]">
+      {/* PVC ALERT BANNER */}
+      {bannerOpen && (
+        <div className="fixed top-0 left-0 right-0 z-[60] bg-[var(--rise)] text-white">
+          <div className="mx-auto flex max-w-7xl items-center gap-3 px-5 py-2 text-xs md:text-sm lg:px-8">
+            <a
+              href="https://voters.inec.gov.ng"
+              target="_blank"
+              rel="noreferrer"
+              className="flex flex-1 items-center justify-center gap-2 text-center font-medium hover:underline"
+            >
+              <Clock size={14} className="shrink-0" />
+              <span>
+                <span className="font-bold">PVC Registration Deadline: August 30, 2026</span>
+                {" "}— Register now at voters.inec.gov.ng
+              </span>
+            </a>
+            <button
+              onClick={() => setBannerOpen(false)}
+              aria-label="Dismiss banner"
+              className="shrink-0 rounded-full p-1 hover:bg-white/20"
+            >
+              <X size={16} />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* NAV */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all ${
+        className={`fixed left-0 right-0 z-50 transition-all ${
+          bannerOpen ? "top-[36px] md:top-[40px]" : "top-0"
+        } ${
           scrolled ? "bg-white shadow-[0_2px_20px_rgba(0,0,0,0.06)]" : "bg-white/95 backdrop-blur"
         }`}
       >
@@ -407,6 +442,259 @@ function YRNHome() {
         </div>
       </section>
 
+
+
+      {/* IMPACT NUMBERS */}
+      <section className="bg-[var(--rise)] py-24 text-white lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="text-center">
+            <h2 data-reveal className="font-display text-4xl font-extrabold leading-[1.05] md:text-5xl">
+              Our Impact So Far
+            </h2>
+            <p data-reveal data-reveal-delay="1" className="mx-auto mt-4 max-w-2xl text-base font-light text-white/90 md:text-lg">
+              We are just getting started — but the work has already begun.
+            </p>
+          </div>
+          <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
+            {[
+              { n: "50+", label: "Symposium Attendees" },
+              { n: "50+", label: "Community Members" },
+              { n: "40+", label: "Volunteers" },
+              { n: "2", label: "Events Executed" },
+            ].map((s, i) => (
+              <div
+                key={s.label}
+                data-reveal
+                data-reveal-delay={(i % 4) + 1}
+                className="rounded-2xl border-b-2 border-[var(--hope)] bg-white/10 p-6 text-center backdrop-blur-sm transition-transform hover:-translate-y-1 md:p-8"
+              >
+                <div className="font-display text-4xl font-extrabold text-white md:text-6xl">{s.n}</div>
+                <div className="mt-3 text-xs font-semibold uppercase tracking-widest text-white md:text-sm">
+                  {s.label}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p data-reveal className="mt-10 text-center text-sm italic text-white/80">
+            Founded in April 2026. Rising every day.
+          </p>
+        </div>
+      </section>
+
+      {/* OUR PROGRAMMES */}
+      <section className="bg-[var(--warm)] py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <SectionLabel>What We Do</SectionLabel>
+          <h2 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] text-[var(--ground)] md:text-5xl">
+            Our Programmes
+          </h2>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--ink)]/75 md:text-lg">
+            Every YRN programme is designed to move young Nigerians from civic awareness to concrete democratic action.
+          </p>
+          <div className="mt-14 grid gap-6 md:grid-cols-2 md:gap-8">
+            {[
+              {
+                name: "Youth Power Shift Symposium",
+                badge: "FLAGSHIP",
+                badgeStyle: "bg-[var(--rise)] text-white",
+                desc: "YRN's flagship annual civic engagement programme — bringing together students, corps members, and youth leaders for practical facilitation on democratic participation, political inclusion, electoral rights, and accountability. First edition held June 25, 2026 at the University of Abuja, FCT.",
+              },
+              {
+                name: "The Founding Fireside Chat Series",
+                badge: "ONGOING",
+                badgeStyle: "bg-[var(--ground)] text-white",
+                desc: "A recurring virtual civic dialogue series bringing together youth advocates, practitioners, and civic leaders for honest, unscripted conversations on governance, democratic participation, and human rights in Nigeria. Launched May 29, 2026.",
+              },
+              {
+                name: "Rise Dialogues",
+                badge: "COMING SOON",
+                badgeStyle: "bg-[var(--hope)] text-[var(--ink)]",
+                desc: "A series of virtual civic sessions bringing expert voices directly to YRN's growing online community — covering civic education, accountability, human rights, and democratic participation. Open to young Nigerians across the country regardless of location.",
+              },
+              {
+                name: "Civic Roots",
+                badge: "COMING SOON",
+                badgeStyle: "bg-[var(--hope)] text-[var(--ink)]",
+                desc: "YRN's secondary school outreach programme — taking civic education, rights awareness, and democratic participation directly into schools across the FCT and beyond. Planting civic culture from the ground up, one school at a time.",
+              },
+            ].map((p, i) => (
+              <div
+                key={p.name}
+                data-reveal
+                data-reveal-delay={(i % 2) + 1}
+                className="group relative overflow-hidden rounded-2xl bg-white p-8 shadow-[0_4px_20px_rgba(0,0,0,0.05)] transition-all hover:-translate-y-1 hover:shadow-xl md:p-10"
+              >
+                <div className="absolute top-0 left-0 h-[3px] w-full bg-[var(--ground)]" />
+                <span className={`inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest ${p.badgeStyle}`}>
+                  {p.badge}
+                </span>
+                <h3 className="mt-5 font-display text-2xl font-extrabold leading-tight text-[var(--ground)] md:text-3xl">
+                  {p.name}
+                </h3>
+                <p className="mt-4 text-[15px] leading-relaxed text-[var(--ink)]/75">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* UPDATES / BLOG PREVIEW */}
+      <section className="bg-[var(--ground)] py-24 text-white lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="flex items-center gap-3">
+            <span className="h-px w-10 bg-[var(--hope)]" />
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--hope)]">
+              Latest from YRN
+            </span>
+          </div>
+          <h2 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] md:text-5xl">
+            Updates &amp; Reflections
+          </h2>
+          <p className="mt-5 max-w-2xl text-base text-white/80 md:text-lg">
+            What we have done, what we learned, and what comes next.
+          </p>
+          <div className="mt-14 grid gap-6 md:grid-cols-3 md:gap-8">
+            {[
+              {
+                tag: "EVENT RECAP",
+                tagStyle: "bg-[var(--ground)] text-white border border-[var(--ground)]",
+                title: "Youth Power Shift Symposium — What Happened on June 25",
+                excerpt:
+                  "Over 50 students, corps members, and youth leaders gathered at the Faculty of Social Sciences, University of Abuja for YRN's flagship civic engagement programme.",
+              },
+              {
+                tag: "CIVIC DIALOGUE",
+                tagStyle: "bg-[var(--rise)] text-white",
+                title: "The Founding Fireside Chat — Is the Nigerian Political Space Built for Young People?",
+                excerpt:
+                  "Over 20 young Nigerians joined YRN's debut virtual civic dialogue in May 2026 for an honest conversation about youth and democratic participation.",
+              },
+              {
+                tag: "CIVIC EDUCATION",
+                tagStyle: "bg-[var(--hope)] text-[var(--ink)]",
+                title: "PVC Deadline August 30 — Everything Young Nigerians Need to Know",
+                excerpt:
+                  "The INEC Continuous Voter Registration exercise closes on August 30, 2026. Here is everything you need to know to register before the deadline.",
+              },
+            ].map((c, i) => (
+              <article
+                key={c.title}
+                data-reveal
+                data-reveal-delay={(i % 3) + 1}
+                className="group flex flex-col rounded-2xl bg-white p-7 text-[var(--ink)] shadow-[0_4px_20px_rgba(0,0,0,0.08)] transition-all hover:-translate-y-1 hover:shadow-2xl"
+              >
+                <span className={`inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest ${c.tagStyle}`}>
+                  {c.tag}
+                </span>
+                <h3 className="mt-5 font-display text-xl font-extrabold leading-tight text-[var(--ground)]">
+                  {c.title}
+                </h3>
+                <p className="mt-3 flex-1 text-[14px] leading-relaxed text-[var(--ink)]/75">{c.excerpt}</p>
+                <a
+                  href="#top"
+                  className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-[var(--rise)] hover:gap-2 transition-all"
+                >
+                  Read More <ArrowRight size={14} />
+                </a>
+              </article>
+            ))}
+          </div>
+          <div className="mt-12 flex flex-col items-center gap-4 text-center">
+            <p className="text-sm text-white/70">
+              More updates coming soon. Follow us @YouthRiseNetwork
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.name}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.name}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-[var(--rise)] hover:bg-[var(--rise)]"
+                >
+                  <s.Icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT THE FOUNDER */}
+      <section className="bg-[var(--warm)] py-24 lg:py-32">
+        <div className="mx-auto max-w-6xl px-5 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+            <div data-reveal className="order-1 lg:order-none">
+              <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border-4 border-[var(--rise)] bg-gradient-to-br from-[var(--ground)] to-[var(--ground-soft)] shadow-xl">
+                <div className="flex h-full w-full items-center justify-center">
+                  <span className="font-display text-[110px] font-extrabold text-white/90">TA</span>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 bg-black/40 p-4 text-center text-xs font-semibold uppercase tracking-widest text-white backdrop-blur">
+                  Temitayo Akinfe
+                </div>
+              </div>
+            </div>
+            <div data-reveal data-reveal-delay="1">
+              <SectionLabel>Meet the Founder</SectionLabel>
+              <h2 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] text-[var(--ground)] md:text-5xl">
+                Temitayo Akinfe
+              </h2>
+              <p className="mt-3 text-base text-[var(--ink)]/60 md:text-lg">
+                Founder &amp; Executive Director, Youth Rise Network
+              </p>
+              <div className="mt-5 h-px w-16 bg-[var(--rise)]" />
+              <div className="mt-6 space-y-4 text-[15px] text-[var(--ink)]/80" style={{ lineHeight: 1.7 }}>
+                <p>
+                  Temitayo Akinfe is the Founder and Executive Director of Youth Rise Network, a youth-led civic
+                  organisation committed to empowering young Africans to become active citizens, ethical leaders, and
+                  champions of accountable governance.
+                </p>
+                <p>
+                  A social impact leader, civic advocate, and communications strategist, Temitayo has led and
+                  contributed to initiatives that promote democratic participation, youth leadership, civic education,
+                  and community development. His work focuses on equipping young people with the knowledge, skills, and
+                  opportunities to influence public policy, strengthen democratic institutions, and drive sustainable
+                  change within their communities.
+                </p>
+                <p>
+                  Temitayo holds a Bachelor's degree in Social Studies Education from Obafemi Awolowo University, where
+                  he developed a strong foundation in citizenship education, governance, and social development. He has
+                  served in several leadership capacities, including as President of the NYSC Educational Development
+                  Group, and has participated in nationally and internationally recognised leadership programmes,
+                  including McKinsey Forward, Aspire Leadership Program, PowerShift Africa, and the United Nations SDGs
+                  Advocates Programme.
+                </p>
+                <p>
+                  With a professional background in content strategy and public engagement, Temitayo combines
+                  storytelling, advocacy, and strategic partnerships to mobilise young people around issues of
+                  democracy, justice, accountability, and inclusive development.
+                </p>
+                <p>
+                  Through Youth Rise Network, he is building a movement that empowers Africa's next generation to move
+                  beyond political apathy and become informed, engaged, and solution-driven citizens shaping the
+                  continent's future.
+                </p>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-2">
+                {[
+                  "Civic Influencers Fellow — Hope Behind Bars Africa",
+                  "UN SDGs Advocate — UN SDSN Youth Nigeria",
+                  "Peace Ambassador Delegate",
+                ].map((b) => (
+                  <span
+                    key={b}
+                    className="inline-flex items-center rounded-full border border-[var(--ground)]/20 bg-white px-3 py-1.5 text-[11px] font-semibold text-[var(--ground)]"
+                  >
+                    {b}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CORE VALUES */}
       <section className="bg-[var(--ink)] py-24 text-white lg:py-32">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -498,6 +786,67 @@ function YRNHome() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* NEWSLETTER */}
+      <section className="bg-[var(--ink)] py-24 text-white lg:py-32">
+        <div className="mx-auto max-w-3xl px-5 text-center lg:px-8">
+          <div data-reveal className="flex items-center justify-center gap-3">
+            <span className="h-px w-10 bg-[var(--hope)]" />
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--hope)]">
+              Stay Connected
+            </span>
+            <span className="h-px w-10 bg-[var(--hope)]" />
+          </div>
+          <h2 data-reveal data-reveal-delay="1" className="mt-6 font-display text-4xl font-extrabold leading-[1.05] md:text-5xl">
+            Never Miss What Matters
+          </h2>
+          <p data-reveal data-reveal-delay="2" className="mx-auto mt-5 max-w-xl text-base text-[var(--muted-ink)] md:text-lg">
+            Join the YRN community. Get civic updates, event invitations, and accountability content — straight to your inbox.
+          </p>
+          <ul data-reveal data-reveal-delay="3" className="mx-auto mt-8 flex max-w-md flex-col gap-3 text-left text-sm text-white/85">
+            {[
+              "Monthly civic updates and accountability content",
+              "Early access to YRN events and programmes",
+              "Community stories and civic action opportunities",
+            ].map((v) => (
+              <li key={v} className="flex items-start gap-3">
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--rise)]" />
+                <span>{v}</span>
+              </li>
+            ))}
+          </ul>
+          <form
+            data-reveal
+            data-reveal-delay="4"
+            className="mx-auto mt-10 flex max-w-xl flex-col gap-3 sm:flex-row"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const input = e.currentTarget.elements.namedItem("email") as HTMLInputElement | null;
+              const email = input?.value ?? "";
+              if (email) {
+                window.location.href = `mailto:${EMAIL}?subject=Newsletter%20Signup&body=Subscribe%20me:%20${encodeURIComponent(email)}`;
+              }
+            }}
+          >
+            <input
+              name="email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              className="flex-1 rounded-full bg-white/10 px-5 py-3 text-sm text-white placeholder:text-white/50 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-[var(--rise)]"
+            />
+            <button
+              type="submit"
+              className="rounded-full bg-[var(--rise)] px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-105"
+            >
+              Subscribe
+            </button>
+          </form>
+          <p className="mt-4 text-xs text-white/50">
+            No spam. Just civic action. Unsubscribe anytime.
+          </p>
         </div>
       </section>
 
@@ -660,6 +1009,17 @@ function YRNHome() {
           </div>
         </div>
       </footer>
+
+      {/* BACK TO TOP */}
+      <button
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="Back to top"
+        className={`fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--rise)] text-white shadow-[0_10px_30px_-8px_rgba(255,107,53,0.7)] transition-all hover:scale-110 ${
+          showTop ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-4"
+        }`}
+      >
+        <ArrowUp size={22} />
+      </button>
     </div>
   );
 }
