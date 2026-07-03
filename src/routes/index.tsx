@@ -1009,6 +1009,17 @@ function YRNHome() {
           </div>
         </div>
       </footer>
+
+      {/* BACK TO TOP */}
+      <button
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="Back to top"
+        className={`fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--rise)] text-white shadow-[0_10px_30px_-8px_rgba(255,107,53,0.7)] transition-all hover:scale-110 ${
+          showTop ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-4"
+        }`}
+      >
+        <ArrowUp size={22} />
+      </button>
     </div>
   );
 }
