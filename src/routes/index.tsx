@@ -456,7 +456,7 @@ function YRNHome() {
               badgeStyle="bg-[var(--rise)] text-white"
               title="Youth Power Shift Symposium"
               meta="25 June 2026 · University of Abuja, FCT"
-              desc="Redefining Civic Engagement and Democratic Action in Nigeria,\u00a0 a practical civic facilitation programme for students and youth leaders."
+              desc="Redefining Civic Engagement and Democratic Action in Nigeria, a practical civic facilitation programme for students and youth leaders."
               partners={["Hope Behind Bars Africa", "Royal Norwegian Embassy in Nigeria"]}
             />
           </div>
