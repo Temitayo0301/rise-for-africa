@@ -1014,7 +1014,7 @@ function YRNHome() {
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Back to top"
-        className={`fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--rise)] text-white shadow-[0_10px_30px_-8px_rgba(255,159,28,0.7)] transition-all hover:scale-110 ${
+        className={`fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--ground)] text-[var(--rise)] shadow-[0_10px_30px_-8px_rgba(0,65,25,0.7)] transition-all hover:scale-110 ${
           showTop ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-4"
         }`}
       >
