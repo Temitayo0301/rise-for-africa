@@ -301,7 +301,7 @@ function YRNHome() {
             <div className="rise-in-4 mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href="#involved"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--rise)] px-7 py-4 text-base font-semibold text-white shadow-[0_10px_30px_-10px_rgba(255,107,53,0.6)] transition-all hover:-translate-y-0.5 hover:shadow-[0_15px_40px_-10px_rgba(255,107,53,0.8)]"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--rise)] px-7 py-4 text-base font-semibold text-white shadow-[0_10px_30px_-10px_rgba(255,159,28,0.6)] transition-all hover:-translate-y-0.5 hover:shadow-[0_15px_40px_-10px_rgba(255,159,28,0.8)]"
               >
                 Join the Movement
                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
@@ -1014,7 +1014,7 @@ function YRNHome() {
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Back to top"
-        className={`fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--rise)] text-white shadow-[0_10px_30px_-8px_rgba(255,107,53,0.7)] transition-all hover:scale-110 ${
+        className={`fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--rise)] text-white shadow-[0_10px_30px_-8px_rgba(255,159,28,0.7)] transition-all hover:scale-110 ${
           showTop ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-4"
         }`}
       >
@@ -1126,7 +1126,7 @@ function ContactForm() {
         </div>
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--rise)] px-7 py-4 text-base font-semibold text-white shadow-[0_10px_30px_-10px_rgba(255,107,53,0.5)] transition-transform hover:-translate-y-0.5"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--rise)] px-7 py-4 text-base font-semibold text-white shadow-[0_10px_30px_-10px_rgba(255,159,28,0.5)] transition-transform hover:-translate-y-0.5"
         >
           Send Message <ArrowRight size={18} />
         </button>
