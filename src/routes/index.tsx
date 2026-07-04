@@ -179,7 +179,7 @@ function YRNHome() {
     <div className="font-body text-[var(--ink)]">
       {/* PVC ALERT BANNER */}
       {bannerOpen && (
-        <div className="fixed top-0 left-0 right-0 z-[60] bg-[var(--rise)] text-white">
+        <div className="fixed top-0 left-0 right-0 z-[60] bg-[var(--rise)] text-[var(--ground)]">
           <div className="mx-auto flex max-w-7xl items-center gap-3 px-5 py-2 text-xs md:text-sm lg:px-8">
             <a
               href="https://voters.inec.gov.ng"
