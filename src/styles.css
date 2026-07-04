@@ -14,19 +14,19 @@
   --color-warm: var(--warm);
   --color-ink: var(--ink);
   --color-muted-ink: var(--muted-ink);
-  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-body: "Poppins", system-ui, sans-serif;
 }
 
 :root {
-  --rise: #FF6B35;
+  --rise: #FF9F1C;
   --hope: #FF9F1C;
-  --ground: #1B4332;
-  --ground-soft: #245742;
-  --warm: #F8F4EF;
+  --ground: #004119;
+  --ground-soft: #004F20;
+  --warm: #F7FFFA;
   --ink: #1A1A1A;
   --muted-ink: #AAAAAA;
-  --background: #F8F4EF;
+  --background: #F7FFFA;
   --foreground: #1A1A1A;
 }
 
@@ -37,12 +37,12 @@
   body {
     background-color: var(--warm);
     color: var(--ink);
-    font-family: "Space Grotesk", system-ui, sans-serif;
+    font-family: "Poppins", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-weight: 800;
+    font-family: "Poppins", system-ui, sans-serif;
+    font-weight: 700;
     letter-spacing: -0.02em;
   }
 }
