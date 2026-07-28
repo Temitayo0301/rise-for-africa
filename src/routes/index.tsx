@@ -453,15 +453,15 @@ function YRNHome() {
               Our Impact So Far
             </h2>
             <p data-reveal data-reveal-delay="1" className="mx-auto mt-4 max-w-2xl text-base font-light text-white/90 md:text-lg">
-              We are just getting started — but the work has already begun.
+              Since April 2026 — through civic education programmes, community outreach, youth dialogues, and digital awareness campaigns across Nigeria.
             </p>
           </div>
           <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
             {[
-              { n: "50+", label: "Symposium Attendees" },
-              { n: "50+", label: "Community Members" },
-              { n: "40+", label: "Volunteers" },
-              { n: "2", label: "Events Executed" },
+              { n: "500+", label: "Young People Reached" },
+              { n: "4", label: "Programmes & Initiatives" },
+              { n: "40+", label: "Volunteers & Community Members" },
+              { n: "3", label: "Institutional Partners" },
             ].map((s, i) => (
               <div
                 key={s.label}
@@ -477,7 +477,7 @@ function YRNHome() {
             ))}
           </div>
           <p data-reveal className="mt-10 text-center text-sm italic text-white/80">
-            Founded in April 2026. Rising every day.
+            Founded in April 2026. Growing every day.
           </p>
         </div>
       </section>
