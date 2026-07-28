@@ -32,6 +32,7 @@ import g6 from "@/assets/IMG_8439.jpg.asset.json";
 import g7 from "@/assets/IMG_8464.jpg.asset.json";
 import g8 from "@/assets/IMG_8436.jpg.asset.json";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
+import founderImg from "@/assets/IMG_8486-2.jpg.asset.json";
 
 const GALLERY = [
   { src: g1.url, alt: "YRN team at the Youth Power Shift Symposium" },
