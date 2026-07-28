@@ -190,7 +190,7 @@ function YRNHome() {
             >
               <Clock size={14} className="shrink-0" />
               <span>
-                <span className="font-bold">PVC Registration Deadline: August 30, 2026</span>
+                <span className="font-bold">PVC Registration Deadline: July 26, 2026</span>
                 {" "}— Register now at voters.inec.gov.ng
               </span>
             </a>
@@ -573,9 +573,9 @@ function YRNHome() {
               {
                 tag: "CIVIC EDUCATION",
                 tagStyle: "bg-[var(--hope)] text-[var(--ink)]",
-                title: "PVC Deadline August 30 — Everything Young Nigerians Need to Know",
+                title: "PVC Deadline July 26 — Everything Young Nigerians Need to Know",
                 excerpt:
-                  "The INEC Continuous Voter Registration exercise closes on August 30, 2026. Here is everything you need to know to register before the deadline.",
+                  "The INEC Continuous Voter Registration exercise closes on July 26, 2026. Here is everything you need to know to register before the deadline.",
               },
             ].map((c, i) => (
               <article
