@@ -32,6 +32,7 @@ import g6 from "@/assets/IMG_8439.jpg.asset.json";
 import g7 from "@/assets/IMG_8464.jpg.asset.json";
 import g8 from "@/assets/IMG_8436.jpg.asset.json";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
+import founderImg from "@/assets/IMG_8486-2.jpg.asset.json";
 
 const GALLERY = [
   { src: g1.url, alt: "YRN team at the Youth Power Shift Symposium" },
@@ -627,9 +628,11 @@ function YRNHome() {
           <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
             <div data-reveal className="order-1 lg:order-none">
               <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border-4 border-[var(--rise)] bg-gradient-to-br from-[var(--ground)] to-[var(--ground-soft)] shadow-xl">
-                <div className="flex h-full w-full items-center justify-center">
-                  <span className="font-display text-[110px] font-extrabold text-white/90">TA</span>
-                </div>
+                <img
+                  src={founderImg.url}
+                  alt="Temitayo Akinfe — Founder and Executive Director of Youth Rise Network"
+                  className="h-full w-full object-cover"
+                />
                 <div className="absolute bottom-0 left-0 right-0 bg-black/40 p-4 text-center text-xs font-semibold uppercase tracking-widest text-white backdrop-blur">
                   Temitayo Akinfe
                 </div>
