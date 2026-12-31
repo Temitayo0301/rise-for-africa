@@ -6,7 +6,6 @@ import {
   ArrowRight,
   ArrowDown,
   ArrowUp,
-  Clock,
   Facebook,
   Instagram,
   Twitter,
@@ -50,12 +49,20 @@ const EMAIL = "youthrisenetwork2@gmail.com";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Youth Rise Network — Rise. Act. Change. | Youth-Led Civic Organisation" },
+      { title: "Youth Rise Network | Rise. Act. Change." },
       {
         name: "description",
         content:
-          "Youth Rise Network (YRN) is a youth-led civic organisation building the generation Africa needs — demanding accountable governance, defending human rights, and driving democratic participation across Nigeria and Africa.",
+          "Youth Rise Network is a youth-led, nonpartisan civic organisation in Nigeria advancing civic education, democratic participation, public accountability, human rights, research and community action.",
       },
+      { property: "og:title", content: "Youth Rise Network | Rise. Act. Change." },
+      {
+        property: "og:description",
+        content:
+          "A youth-led, nonpartisan civic organisation advancing civic education, democratic participation, public accountability, human rights, research and community action.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: YRNHome,
@@ -134,7 +141,10 @@ const PILLARS = [
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
-  { label: "Our Work", href: "#work" },
+  { label: "Impact", href: "#impact" },
+  { label: "Our Work", href: "#programmes" },
+  { label: "Research", href: "#research" },
+  { label: "Updates", href: "#news" },
   { label: "Get Involved", href: "#involved" },
   { label: "Contact", href: "#contact" },
 ];
@@ -142,7 +152,6 @@ const NAV_LINKS = [
 function YRNHome() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [bannerOpen, setBannerOpen] = useState(true);
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -178,38 +187,9 @@ function YRNHome() {
 
   return (
     <div className="font-body text-[var(--ink)]">
-      {/* PVC ALERT BANNER */}
-      {bannerOpen && (
-        <div className="fixed top-0 left-0 right-0 z-[60] bg-[var(--rise)] text-[var(--ground)]">
-          <div className="mx-auto flex max-w-7xl items-center gap-3 px-5 py-2 text-xs md:text-sm lg:px-8">
-            <a
-              href="https://voters.inec.gov.ng"
-              target="_blank"
-              rel="noreferrer"
-              className="flex flex-1 items-center justify-center gap-2 text-center font-medium hover:underline"
-            >
-              <Clock size={14} className="shrink-0" />
-              <span>
-                <span className="font-bold">PVC Registration Deadline: July 26, 2026</span>
-                {" "}— Register now at voters.inec.gov.ng
-              </span>
-            </a>
-            <button
-              onClick={() => setBannerOpen(false)}
-              aria-label="Dismiss banner"
-              className="shrink-0 rounded-full p-1 hover:bg-white/20"
-            >
-              <X size={16} />
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* NAV */}
       <header
-        className={`fixed left-0 right-0 z-50 transition-all ${
-          bannerOpen ? "top-[36px] md:top-[40px]" : "top-0"
-        } ${
+        className={`fixed left-0 right-0 top-0 z-50 transition-all ${
           scrolled ? "bg-white shadow-[0_2px_20px_rgba(0,0,0,0.06)]" : "bg-white/95 backdrop-blur"
         }`}
       >
@@ -336,9 +316,9 @@ function YRNHome() {
               </h2>
               <div className="mt-8 space-y-5 text-base leading-relaxed text-[var(--ink)] md:text-lg">
                 <p>
-                  Youth Rise Network (YRN) is a youth-led civic organisation founded in Nigeria and built for Africa.
-                  We exist at the intersection of democratic participation, government accountability, and human rights
-                  advocacy, and we are here because this moment demands it.
+                  Youth Rise Network (YRN) is a youth-led, nonpartisan civic organisation founded in Nigeria and built
+                  for Africa. Our work spans democratic participation, governance and public accountability, human
+                  rights and civic freedoms, civic education, youth leadership, and community engagement.
                 </p>
                 <p>
                   We are the generation that has watched governance fail in plain sight. We have felt the weight of
@@ -346,9 +326,9 @@ function YRNHome() {
                   intention, that enough is enough.
                 </p>
                 <p>
-                  We are not a protest. We are a project. We are building a generation that shows up at the polls, in
-                  the streets, in the courtrooms, and online. A generation that does not wait to be handed a better
-                  Africa. A generation that rises, acts, and changes things.
+                We are not a political party. We are a nonpartisan civic project, building a generation that shows up
+                in democratic life and community action. Through civic education, public engagement, research, policy
+                engagement, and community action, we work toward an Africa young people help shape.
                 </p>
                 <p>
                   We started in Nigeria because that is where the urgency is real and where the work begins. But our
@@ -446,22 +426,24 @@ function YRNHome() {
 
 
       {/* IMPACT NUMBERS */}
-      <section className="bg-[var(--rise)] py-24 text-white lg:py-32">
+      <section id="impact" className="bg-[var(--rise)] py-24 text-white lg:py-32">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="text-center">
             <h2 data-reveal className="font-display text-4xl font-extrabold leading-[1.05] md:text-5xl">
               Our Impact So Far
             </h2>
             <p data-reveal data-reveal-delay="1" className="mx-auto mt-4 max-w-2xl text-base font-light text-white/90 md:text-lg">
-              Since April 2026 — through civic education programmes, community outreach, youth dialogues, and digital awareness campaigns across Nigeria.
+              Since April 2026, YRN has convened civic education and dialogue initiatives on democratic participation,
+              governance, accountability, and human rights. These figures describe specific programme activity—not
+              organisation-wide reach.
             </p>
           </div>
           <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
             {[
-              { n: "500+", label: "Young People Reached" },
-              { n: "4", label: "Programmes & Initiatives" },
-              { n: "40+", label: "Volunteers & Community Members" },
-              { n: "3", label: "Institutional Partners" },
+              { n: "≈55", label: "Youth PowerShift Symposium participants (in person)" },
+              { n: "20+", label: "Founding Fireside Chat participants" },
+              { n: "3", label: "Dated programme events" },
+              { n: "4", label: "Named programmes and initiatives" },
             ].map((s, i) => (
               <div
                 key={s.label}
@@ -483,40 +465,45 @@ function YRNHome() {
       </section>
 
       {/* OUR PROGRAMMES */}
-      <section className="bg-[var(--warm)] py-24 lg:py-32">
+      <section id="programmes" className="bg-[var(--warm)] py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionLabel>What We Do</SectionLabel>
           <h2 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] text-[var(--ground)] md:text-5xl">
             Our Programmes
           </h2>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--ink)]/75 md:text-lg">
-            Every YRN programme is designed to move young Nigerians from civic awareness to concrete democratic action.
+            YRN combines civic education, public engagement, research, policy engagement, and community action. The
+            records below distinguish completed sessions from initiatives without published activity figures.
           </p>
           <div className="mt-14 grid gap-6 md:grid-cols-2 md:gap-8">
             {[
               {
-                name: "Youth Power Shift Symposium",
-                badge: "FLAGSHIP",
+                name: "Youth PowerShift Symposium",
+                badge: "FLAGSHIP · COMPLETED",
                 badgeStyle: "bg-[var(--rise)] text-white",
-                desc: "YRN's flagship annual civic engagement programme — bringing together students, corps members, and youth leaders for practical facilitation on democratic participation, political inclusion, electoral rights, and accountability. First edition held June 25, 2026 at the University of Abuja, FCT.",
+                desc: "A flagship youth civic engagement programme focused on democratic participation, governance, and youth engagement. Held on 25 June 2026 at the University of Abuja; approximately 55 participants attended in person.",
+                collaborators: ["Hope Behind Bars Africa", "Royal Norwegian Embassy in Nigeria"],
               },
               {
-                name: "The Founding Fireside Chat Series",
-                badge: "ONGOING",
+                name: "Founding Fireside Chat",
+                badge: "INAUGURAL SESSION · COMPLETED",
                 badgeStyle: "bg-[var(--ground)] text-white",
-                desc: "A recurring virtual civic dialogue series bringing together youth advocates, practitioners, and civic leaders for honest, unscripted conversations on governance, democratic participation, and human rights in Nigeria. Launched May 29, 2026.",
+                desc: "An early initiative creating space for conversations about governance, citizenship, and civic participation. The virtual session was held on 29 May 2026 and brought together more than 20 young Nigerians.",
+                collaborators: [],
               },
               {
                 name: "Rise Dialogues",
-                badge: "COMING SOON",
-                badgeStyle: "bg-[var(--hope)] text-[var(--ink)]",
-                desc: "A series of virtual civic sessions bringing expert voices directly to YRN's growing online community — covering civic education, accountability, human rights, and democratic participation. Open to young Nigerians across the country regardless of location.",
+                badge: "INAUGURAL SESSION HELD",
+                badgeStyle: "bg-[var(--ground)] text-white",
+                desc: "A platform for conversations with relevant voices on governance, democracy, accountability, and civic participation. The inaugural session was held on 14 August 2026.",
+                collaborators: [],
               },
               {
-                name: "Civic Roots",
-                badge: "COMING SOON",
+                name: "Accountability Watch",
+                badge: "INITIATIVE",
                 badgeStyle: "bg-[var(--hope)] text-[var(--ink)]",
-                desc: "YRN's secondary school outreach programme — taking civic education, rights awareness, and democratic participation directly into schools across the FCT and beyond. Planting civic culture from the ground up, one school at a time.",
+                desc: "An initiative developed to promote public accountability, transparency, and citizen engagement.",
+                collaborators: [],
               },
             ].map((p, i) => (
               <div
@@ -533,49 +520,89 @@ function YRNHome() {
                   {p.name}
                 </h3>
                 <p className="mt-4 text-[15px] leading-relaxed text-[var(--ink)]/75">{p.desc}</p>
+                {p.collaborators.length > 0 && (
+                  <div className="mt-6 border-t border-[var(--ground)]/10 pt-5">
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-[var(--ground)]/60">
+                      Programme collaborators
+                    </p>
+                    <p className="mt-2 text-sm font-medium text-[var(--ground)]">
+                      {p.collaborators.join(" · ")}
+                    </p>
+                  </div>
+                )}
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* UPDATES / BLOG PREVIEW */}
-      <section className="bg-[var(--ground)] py-24 text-white lg:py-32">
+      {/* RESEARCH & PUBLICATIONS */}
+      <section id="research" className="bg-[var(--warm)] py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <SectionLabel>Evidence &amp; Policy</SectionLabel>
+          <h2 className="mt-6 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] text-[var(--ground)] md:text-5xl">
+            Research &amp; Publications
+          </h2>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--ink)]/75 md:text-lg">
+            YRN’s work includes research and policy engagement. This section features material with confirmed
+            organisational attribution; no publication is listed without an established connection to YRN.
+          </p>
+          <article data-reveal className="mt-10 rounded-2xl border border-[var(--ground)]/10 bg-white p-7 shadow-[0_4px_20px_rgba(0,0,0,0.05)] md:p-10">
+            <span className="inline-flex w-fit items-center rounded-full bg-[var(--rise)] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">
+              Policy Brief · YRN Endorsed
+            </span>
+            <h3 className="mt-5 max-w-4xl font-display text-2xl font-extrabold leading-tight text-[var(--ground)] md:text-3xl">
+              From Findings to Consequences: Strengthening Public Accountability in Nigeria Through Institutional
+              Reform, Transparency and Civic Protection
+            </h3>
+            <p className="mt-4 text-sm font-semibold text-[var(--ground)]">
+              Authored by Temitayo Akinfe, Founder and Executive Director of Youth Rise Network
+            </p>
+            <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-[var(--ink)]/75">
+              The brief addresses how institutional reform, transparency, and civic protection can strengthen public
+              accountability in Nigeria.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      {/* UPDATES / INSIGHTS */}
+      <section id="news" className="bg-[var(--ground)] py-24 text-white lg:py-32">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="flex items-center gap-3">
             <span className="h-px w-10 bg-[var(--hope)]" />
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--hope)]">
-              Latest from YRN
+              News &amp; Insights
             </span>
           </div>
           <h2 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] md:text-5xl">
-            Updates &amp; Reflections
+            Programme Updates &amp; Reflections
           </h2>
           <p className="mt-5 max-w-2xl text-base text-white/80 md:text-lg">
-            What we have done, what we learned, and what comes next.
+            Documented programme activity and perspectives on civic participation, governance, and accountability.
           </p>
           <div className="mt-14 grid gap-6 md:grid-cols-3 md:gap-8">
             {[
               {
                 tag: "EVENT RECAP",
                 tagStyle: "bg-[var(--ground)] text-white border border-[var(--ground)]",
-                title: "Youth Power Shift Symposium — What Happened on June 25",
+                title: "Youth PowerShift Symposium — 25 June 2026",
                 excerpt:
-                  "Over 50 students, corps members, and youth leaders gathered at the Faculty of Social Sciences, University of Abuja for YRN's flagship civic engagement programme.",
+                  "Approximately 55 people attended in person at the University of Abuja for YRN’s flagship youth civic engagement programme on democratic participation, governance, and youth engagement.",
               },
               {
                 tag: "CIVIC DIALOGUE",
                 tagStyle: "bg-[var(--rise)] text-white",
                 title: "The Founding Fireside Chat — Is the Nigerian Political Space Built for Young People?",
                 excerpt:
-                  "Over 20 young Nigerians joined YRN's debut virtual civic dialogue in May 2026 for an honest conversation about youth and democratic participation.",
+                  "More than 20 young Nigerians joined the virtual session on 29 May 2026 for a conversation about governance, citizenship, and civic participation.",
               },
               {
-                tag: "CIVIC EDUCATION",
+                tag: "CIVIC DIALOGUE",
                 tagStyle: "bg-[var(--hope)] text-[var(--ink)]",
-                title: "PVC Deadline July 26 — Everything Young Nigerians Need to Know",
+                title: "Rise Dialogues — Inaugural Session",
                 excerpt:
-                  "The INEC Continuous Voter Registration exercise closes on July 26, 2026. Here is everything you need to know to register before the deadline.",
+                  "The first Rise Dialogues session was held on 14 August 2026, creating a platform for conversations with relevant voices on governance, democracy, accountability, and civic participation.",
               },
             ].map((c, i) => (
               <article
@@ -591,18 +618,12 @@ function YRNHome() {
                   {c.title}
                 </h3>
                 <p className="mt-3 flex-1 text-[14px] leading-relaxed text-[var(--ink)]/75">{c.excerpt}</p>
-                <a
-                  href="#top"
-                  className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-[var(--rise)] hover:gap-2 transition-all"
-                >
-                  Read More <ArrowRight size={14} />
-                </a>
               </article>
             ))}
           </div>
           <div className="mt-12 flex flex-col items-center gap-4 text-center">
             <p className="text-sm text-white/70">
-              More updates coming soon. Follow us @YouthRiseNetwork
+              Follow YRN’s social channels for organisational updates and civic insights.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               {SOCIALS.map((s) => (
@@ -724,36 +745,6 @@ function YRNHome() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* OUR WORK */}
-      <section id="work" className="bg-[var(--warm)] py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <SectionLabel>Our Work</SectionLabel>
-          <h2 className="mt-6 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] text-[var(--ground)] md:text-5xl">
-            Programmes &amp; events.
-          </h2>
-          <div className="mt-14 grid gap-6 md:grid-cols-2 md:gap-8">
-            <EventCard
-              badge="Completed"
-              badgeStyle="bg-[var(--ground)] text-white"
-              title="The Founding Fireside Chat"
-              meta="29 May 2026 · Virtual"
-              desc="Is the Nigerian Political Space Actually Built for Young People? YRN's debut public civic dialogue, attended by over 50 young Nigerians."
-            />
-            <EventCard
-              badge="Flagship Event"
-              badgeStyle="bg-[var(--rise)] text-white"
-              title="Youth Power Shift Symposium"
-              meta="25 June 2026 · University of Abuja, FCT"
-              desc="Redefining Civic Engagement and Democratic Action in Nigeria, a practical civic facilitation programme for students and youth leaders."
-              partners={["Hope Behind Bars Africa", "Royal Norwegian Embassy in Nigeria"]}
-            />
-          </div>
-          <p className="mt-10 text-center text-[15px] font-medium uppercase tracking-widest text-[var(--ground)]/70">
-            More programmes coming. Watch this space.
-          </p>
         </div>
       </section>
 
@@ -973,7 +964,7 @@ function YRNHome() {
           <div>
             <img src={logoAsset.url} alt="Youth Rise Network" className="h-12 w-auto brightness-0 invert-0" style={{ filter: "brightness(0) saturate(100%) invert(67%) sepia(72%) saturate(1654%) hue-rotate(360deg) brightness(101%) contrast(101%)" }} />
             <p className="mt-4 max-w-xs text-sm text-white/70">
-              Rising together for accountable governance, justice, and youth engagement.
+              Rise. Act. Change.
             </p>
           </div>
           <div>
@@ -1032,41 +1023,6 @@ function SectionLabel({ children, light = false }: { children: React.ReactNode; 
     <div className="flex items-center gap-3">
       <span className={`h-px w-10 ${light ? "bg-[var(--rise)]" : "bg-[var(--rise)]"}`} />
       <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--rise)]">{children}</span>
-    </div>
-  );
-}
-
-function EventCard({
-  badge,
-  badgeStyle,
-  title,
-  meta,
-  desc,
-  partners,
-}: {
-  badge: string;
-  badgeStyle: string;
-  title: string;
-  meta: string;
-  desc: string;
-  partners?: string[];
-}) {
-  return (
-    <div data-reveal className="group relative flex flex-col rounded-2xl border border-[var(--ground)]/10 bg-white p-8 transition-all hover:-translate-y-1 hover:border-[var(--rise)] hover:shadow-xl md:p-10">
-      <span className={`inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest ${badgeStyle}`}>
-        {badge}
-      </span>
-      <h3 className="mt-5 font-display text-2xl font-extrabold leading-tight text-[var(--ground)] md:text-3xl">
-        {title}
-      </h3>
-      <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-[var(--rise)]">{meta}</p>
-      <p className="mt-5 text-[15px] leading-relaxed text-[var(--ink)]/80">{desc}</p>
-      {partners && (
-        <div className="mt-6 border-t border-[var(--ground)]/10 pt-5">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-[var(--ground)]/60">Supported by</p>
-          <p className="mt-2 text-sm font-medium text-[var(--ground)]">{partners.join(" · ")}</p>
-        </div>
-      )}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 
-const ABOUT = `Youth Rise Network (YRN) is a youth-led civic organisation building the generation Africa needs — demanding accountable governance, defending human rights, and driving democratic participation across Nigeria and Africa.
+const ABOUT = `Youth Rise Network (YRN) is a youth-led, nonpartisan civic organisation founded in Nigeria and built for Africa. Its work spans civic education, democratic participation, governance and public accountability, human rights and civic freedoms, youth leadership, research, policy engagement, and community action.
 
 Tagline: Rise. Act. Change.
 Founder: Temitayo Akinfe

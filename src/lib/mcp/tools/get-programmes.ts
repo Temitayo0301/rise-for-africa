@@ -2,28 +2,29 @@ import { defineTool } from "@lovable.dev/mcp-js";
 
 const PROGRAMMES = [
   {
-    name: "CivicEd Campus",
-    status: "FLAGSHIP",
+    name: "Youth PowerShift Symposium",
+    status: "COMPLETED — 25 JUNE 2026",
     description:
-      "Redefining Civic Engagement and Democratic Action in Nigeria — a practical civic facilitation programme for students and youth leaders.",
+      "A flagship youth civic engagement programme focused on democratic participation, governance, and youth engagement. Held at the University of Abuja; approximately 55 participants attended in person.",
+    programmeCollaborators: ["Hope Behind Bars Africa", "Royal Norwegian Embassy in Nigeria"],
   },
   {
-    name: "PVC Drive",
-    status: "ACTIVE",
+    name: "Founding Fireside Chat",
+    status: "COMPLETED — 29 MAY 2026",
     description:
-      "Register. Collect. Vote. Mobilising young Nigerians to obtain their Permanent Voter Cards and show up at the polls.",
+      "An early initiative creating space for conversations about governance, citizenship, and civic participation. The virtual session brought together more than 20 young Nigerians.",
   },
   {
-    name: "Rise Fellowship",
-    status: "COMING SOON",
+    name: "Rise Dialogues",
+    status: "INAUGURAL SESSION HELD — 14 AUGUST 2026",
     description:
-      "A leadership pipeline equipping the next wave of youth civic leaders across Africa.",
+      "A platform for conversations with relevant voices on governance, democracy, accountability, and civic participation.",
   },
   {
     name: "Accountability Watch",
-    status: "COMING SOON",
+    status: "INITIATIVE",
     description:
-      "Citizen-led monitoring of public officials, budgets, and campaign promises.",
+      "An initiative developed to promote public accountability, transparency, and citizen engagement.",
   },
 ];
 
