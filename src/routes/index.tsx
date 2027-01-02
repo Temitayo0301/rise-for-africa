@@ -670,49 +670,46 @@ function YRNHome() {
               <div className="mt-5 h-px w-16 bg-[var(--rise)]" />
               <div className="mt-6 space-y-4 text-[15px] text-[var(--ink)]/80" style={{ lineHeight: 1.7 }}>
                 <p>
-                  Temitayo Akinfe is the Founder and Executive Director of Youth Rise Network, a youth-led civic
-                  organisation committed to empowering young Africans to become active citizens, ethical leaders, and
-                  champions of accountable governance.
+                  Temitayo Akinfe is a Nigerian civic advocate, researcher and communications professional, and the
+                  Founder and Executive Director of Youth Rise Network (YRN), a youth-led organisation advancing
+                  democratic participation, good governance, public accountability and human rights.
                 </p>
                 <p>
-                  A social impact leader, civic advocate, and communications strategist, Temitayo has led and
-                  contributed to initiatives that promote democratic participation, youth leadership, civic education,
-                  and community development. His work focuses on equipping young people with the knowledge, skills, and
-                  opportunities to influence public policy, strengthen democratic institutions, and drive sustainable
-                  change within their communities.
+                  His commitment to civic engagement and institutional accountability is informed by years of student
+                  leadership, youth mobilisation and community engagement. During his undergraduate years at Obafemi
+                  Awolowo University, he served as Class Representative for six consecutive years, representing students
+                  and advocating for their welfare. He subsequently served as President of the NYSC Educational
+                  Development Group in Egor Zone, Edo State, where he led educational and civic engagement initiatives
+                  involving young people.
                 </p>
                 <p>
-                  Temitayo holds a Bachelor's degree in Social Studies Education from Obafemi Awolowo University, where
-                  he developed a strong foundation in citizenship education, governance, and social development. He has
-                  served in several leadership capacities, including as President of the NYSC Educational Development
-                  Group, and has participated in nationally and internationally recognised leadership programmes,
-                  including McKinsey Forward, Aspire Leadership Program, PowerShift Africa, and the United Nations SDGs
-                  Advocates Programme.
+                  Through Youth Rise Network, Temitayo leads efforts to create opportunities for young Nigerians to
+                  engage meaningfully with governance and democratic processes. His work includes developing civic
+                  education initiatives, convening public dialogues, promoting youth participation and advancing
+                  conversations around transparency and institutional accountability.
                 </p>
                 <p>
-                  With a professional background in content strategy and public engagement, Temitayo combines
-                  storytelling, advocacy, and strategic partnerships to mobilise young people around issues of
-                  democracy, justice, accountability, and inclusive development.
+                  He is also interested in governance research and evidence-based policy advocacy. His published policy
+                  brief, <em>From Findings to Consequences: Strengthening Public Accountability in Nigeria Through
+                  Institutional Reform, Transparency and Civic Protection</em>, examines institutional and structural
+                  approaches to strengthening public accountability in Nigeria.
                 </p>
                 <p>
-                  Through Youth Rise Network, he is building a movement that empowers Africa's next generation to move
-                  beyond political apathy and become informed, engaged, and solution-driven citizens shaping the
-                  continent's future.
+                  Professionally, Temitayo has experience in strategic communications, content development, research
+                  and digital engagement. He brings these complementary skills to his work in civic advocacy,
+                  organisational development and public engagement.
                 </p>
-              </div>
-              <div className="mt-8 flex flex-wrap gap-2">
-                {[
-                  "Civic Influencers Fellow — Hope Behind Bars Africa",
-                  "UN SDGs Advocate — UN SDSN Youth Nigeria",
-                  "Peace Ambassador Delegate",
-                ].map((b) => (
-                  <span
-                    key={b}
-                    className="inline-flex items-center rounded-full border border-[var(--ground)]/20 bg-white px-3 py-1.5 text-[11px] font-semibold text-[var(--ground)]"
-                  >
-                    {b}
-                  </span>
-                ))}
+                <p>
+                  His leadership and development experience includes the Civic Influencers Fellowship by Hope Behind
+                  Bars Africa and the Royal Norwegian Embassy, the PowerShift Africa C3 programme, and the United
+                  Nations SDSN Youth Nigeria SDGs Advocates Programme, among other leadership and development
+                  initiatives.
+                </p>
+                <p>
+                  Through his work, he is committed to building a generation of informed, responsible and engaged
+                  citizens capable of contributing to accountable institutions and a more democratic and equitable
+                  society.
+                </p>
               </div>
             </div>
           </div>
