@@ -3,13 +3,17 @@
   "sdk_version": "0.23.0",
   "path": "/mcp",
   "auth": {
-    "type": "none"
+    "type": "oauth",
+    "issuer": "https://ymyrtkpejcobijrkyehh.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
   },
   "mcp": {
     "server": {
-      "name": "yrn-mcp",
+      "name": "rise-together",
       "version": "0.1.0",
-      "title": "Youth Rise Network"
+      "title": "Rise Together"
     },
     "tools": [
       {
