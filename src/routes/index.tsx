@@ -440,8 +440,8 @@ function YRNHome() {
           </div>
           <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
             {[
-              { n: "≈55", label: "Youth PowerShift Symposium participants (in person)" },
-              { n: "20+", label: "Founding Fireside Chat participants" },
+              { n: "≈60", label: "Youth PowerShift Symposium participants (in person)" },
+              { n: "50+", label: "Founding Fireside Chat participants" },
               { n: "3", label: "Dated programme events" },
               { n: "4", label: "Named programmes and initiatives" },
             ].map((s, i) => (
@@ -481,14 +481,14 @@ function YRNHome() {
                 name: "Youth PowerShift Symposium",
                 badge: "FLAGSHIP · COMPLETED",
                 badgeStyle: "bg-[var(--rise)] text-white",
-                desc: "A flagship youth civic engagement programme focused on democratic participation, governance, and youth engagement. Held on 25 June 2026 at the University of Abuja; approximately 55 participants attended in person.",
+                desc: "A flagship youth civic engagement programme focused on democratic participation, governance, and youth engagement. Held on 25 June 2026 at the University of Abuja; approximately 60 participants attended in person.",
                 collaborators: ["Hope Behind Bars Africa", "Royal Norwegian Embassy in Nigeria"],
               },
               {
                 name: "Founding Fireside Chat",
                 badge: "INAUGURAL SESSION · COMPLETED",
                 badgeStyle: "bg-[var(--ground)] text-white",
-                desc: "An early initiative creating space for conversations about governance, citizenship, and civic participation. The virtual session was held on 29 May 2026 and brought together more than 20 young Nigerians.",
+                desc: "An early initiative creating space for conversations about governance, citizenship, and civic participation. The virtual session was held on 29 May 2026 and brought together more than 50 young Nigerians.",
                 collaborators: [],
               },
               {
